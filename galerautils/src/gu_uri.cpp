@@ -167,6 +167,15 @@ void gu::URI::parse (const string& uri_str, bool const strict)
     else
     {
         parts  = regex_.match (uri_str, NUM_PARTS);
+    }
+
+    if (gu_unlikely(parts.size() < NUM_PARTS))
+    {
+        gu_throw_error (EINVAL) << "URI '" << uri_str << "' parsing failed";
+    }
+
+    if (uri_str.find("://") != std::string::npos || strict)
+    {
         scheme_ = parts[SCHEME]; //set scheme only if it was explicitly provided
     }
 

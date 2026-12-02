@@ -182,6 +182,11 @@ namespace
           throw gu::NotFound();
       }
 
+      if (parts.size() < GU_NUM_PARTS)
+      {
+          throw gu::NotFound();
+      }
+
       for (auto g : regex_groups)
       {
           if (parts[g.index].is_set())

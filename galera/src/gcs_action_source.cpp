@@ -103,6 +103,13 @@ void galera::GcsActionSource::dispatch(void* const              recv_ctx,
     assert(act.buf != 0);
     assert(act.seqno_l > 0 || act.seqno_g == -EAGAIN);
 
+    /* act.size is signed, but is converted to size_t buffer length below:
+     * a negative value would defeat serialization bounds checks. */
+    if (gu_unlikely(act.size < 0))
+    {
+        gu_throw_fatal << "invalid action size: " << act.size;
+    }
+
     switch (act.type)
     {
     case GCS_ACT_WRITESET:
